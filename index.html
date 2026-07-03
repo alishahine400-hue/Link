@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(251, 111, 146, 0.25);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid #ff85a1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 450px;
+            z-index: 10;
+        }
+
+        /* تأثير النص والتايب رايتر */
+        .text-container {
+            font-size: 1.4rem;
+            color: #4a4a4a;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            font-weight: 500;
+            min-height: 50px;
+        }
+        .highlight {
+            color: #fb6f92;
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            font-size: 1.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 1s ease-in-out;
+        }
+        .highlight.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* قسم الاحتفال (الكيك والقطط) */
+        .celebration-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            width: 100%;
+            margin-top: 30px;
+        }
+        .celebration-section.show {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+        }
+
+        /* مشهد القطط الكرتونية حول الكعكة */
+        .cats-and-cake-stage {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+
+        /* الكعكة والشمعة المثبتة بدقة في المنتصف */
+        .cake-wrapper {
+            position: relative;
+            width: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .cake {
+            width: 140px;
+            height: 75px;
+            background: #ffb3c6;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+            box-shadow: inset 0 -10px 0 #ff85a1, 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .cake::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 18px;
+            background: #ffe5ec;
+            top: 20px;
+            left: 0;
+        }
+        .candle {
+            width: 10px;
+            height: 35px;
+            background: repeating-linear-gradient(45deg, #ffffff, #ffffff 5px, #fb6f92 5px, #fb6f92 10px);
+            border-radius: 3px 3px 0 0;
+            position: relative;
+            margin-bottom: -2px;
+        }
+        .flame {
+            width: 12px;
+            height: 20px;
+            background: #ffb703;
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -18px;
+            left: -1px;
+            animation: flicker 0.6s infinite alternate;
+            box-shadow: 0 0 12px #ffb703;
+        }
+        .flame.extinguished {
+            display: none;
+        }
+
+        /* تصميم القطط الكرتونية بالـ CSS الخالص */
+        .css-cat {
+            position: absolute;
+            bottom: 0;
+            width: 55px;
+            height: 55px;
+            background: #f7d6c8;
+            border-radius: 50% 50% 0 0;
+        }
+        .css-cat::before, .css-cat::after { 
+            content: '';
+            position: absolute;
+            top: -8px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 12px solid #f7d6c8;
+        }
+        .css-cat::before { left: 5px; transform: rotate(-15deg); }
+        .css-cat::after { right: 5px; transform: rotate(15deg); }
+        
+        .css-cat .face {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .css-cat .face::before, .css-cat .face::after { 
+            content: '^';
+            position: absolute;
+            top: 14px;
+            font-size: 11px;
+            color: #4a4a4a;
+            font-weight: bold;
+        }
+        .css-cat .face::before { left: 14px; }
+        .css-cat .face::after { right: 14px; }
+
+        .cat-left { left: 50px; }
+        .cat-right { right: 50px; background: #e5e5e5; }
+        .cat-right::before, .cat-right::after { border-bottom-color: #e5e5e5; }
+
+        .hint { font-size: 0.95rem; color: #a3a3a3; }
+
+        /* زر الرابط الخارجي للأغنية الهادئة */
+        .music-link-btn {
+            display: none;
+            opacity: 0;
+            background: linear-gradient(135deg, #ff85a1, #fb6f92);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(251, 111, 146, 0.3);
+            transition: all 0.5s ease;
+        }
+        .music-link-btn.reveal {
+            display: inline-block;
+            opacity: 1;
+            animation: popUp 0.5s ease forwards;
+        }
+
+        /* عناصر الـ Confetti المصممة محلياً */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd166;
+            top: -20px;
+            opacity: 0;
+            border-radius: 3px;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15) rotate(3deg); }
+        }
+        @keyframes popUp {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="story-section">
+            <div class="text-container" id="typewriter"></div>
+            <div class="highlight" id="partner-text">Love U My Forever Partner❤️</div>
+        </div>
+
+        <div class="celebration-section" id="celebration-part">
+            <div class="cats-and-cake-stage">
+                <div class="css-cat cat-left"><div class="face"></div></div>
+                
+                <div class="cake-wrapper" onclick="blowCandle()">
+                    <div class="candle"><div class="flame" id="cake-flame"></div></div>
+                    <div class="cake"></div>
+                </div>
+                
+                <div class="css-cat cat-right"><div class="face"></div></div>
+            </div>
+            
+            <p class="hint" id="action-hint">Make a wish and click the candle to blow it out! 🎂</p>
+            
+            <a href="https://youtu.be/8QF9hM1MQwc?is=eqj16IHD8IUEH3DU" target="_blank" class="music-link-btn" id="music-link">
+                Listen to Your Birthday Song 🎵
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const message = "Today is a very special day, celebrating the one who lights up my world... ✨";
+        let index = 0;
+
+        function typeWriter() {
+            if (index < message.length) {
+                document.getElementById("typewriter").innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, 75);
+            } else {
+                setTimeout(() => {
+                    document.getElementById("partner-text").classList.add("reveal");
+                    setTimeout(() => {
+                        document.getElementById("celebration-part").classList.add("show");
+                    }, 1200);
+                }, 800);
+            }
+        }
+
+        window.onload = () => {
+            typeWriter();
+        };
+
+        // دالة إنشاء تأثير تساقط أوراق الاحتفال محلياً دون روابط خارجية
+        function createConfetti() {
+            const colors = ['#ff85a1', '#ffb3c6', '#ffe5ec', '#fb6f92', '#ffc2d1', '#ffd166', '#06d6a0'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.width = Math.random() * 8 + 6 + 'px';
+                confetti.style.height = Math.random() * 14 + 6 + 'px';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        function blowCandle() {
+            const flame = document.getElementById('cake-flame');
+            if(!flame.classList.contains('extinguished')) {
+                flame.classList.add('extinguished');
+                
+                // تشغيل القصاصات المحلية
+                createConfetti();
+
+                document.getElementById('action-hint').style.display = 'none';
+                setTimeout(() => {
+                    document.getElementById('music-link').classList.add('reveal');
+                }, 400);
+            }
+        }
+    </script>
+</body>
+</html>
